@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>{{ name }}</h1>
+    <h2>{{ title }}</h2>
+
+    <h3>About Me</h3>
+    <p>
+        Hello! I am a Computer Science Engineering student passionate about
+        Python, Web Development, and Flask. I enjoy building real-world projects
+        and learning new technologies.
+    </p>
+
+    <h3>Skills</h3>
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Contact Me</h3>
+
+    <form action="/contact" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required>
+
+        <textarea
+            name="message"
+            placeholder="Your Message"
+            required></textarea>
+
+        <button type="submit">Send</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
